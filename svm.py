@@ -50,3 +50,13 @@ y_pred_svc_1 = svm.predict(X_test)
 
 print(confusion_matrix(y_test, y_pred_svc_1))
 print(classification_report(y_test, y_pred_svc_1))
+
+
+# Poly
+print("POLY: \n")
+
+svmpoly = SVC(kernel='poly')
+svmpoly.fit(X_train, y_train)
+y_pred_svc_2 = svmpoly.predict(X_test)
+
+print(confusion_matrix(y_test, y_pred_svc_2))
