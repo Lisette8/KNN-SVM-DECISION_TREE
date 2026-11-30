@@ -60,3 +60,15 @@ svmpoly.fit(X_train, y_train)
 y_pred_svc_2 = svmpoly.predict(X_test)
 
 print(confusion_matrix(y_test, y_pred_svc_2))
+
+
+# LINEAR
+print("LINEAR: \n")
+
+svmlinear = SVC(kernel='linear')
+svmlinear.fit(X_train, y_train)
+y_pred_svc_3 = svmlinear.predict(X_test)
+
+print(confusion_matrix(y_test, y_pred_svc_3))
+
+print(classification_report(y_pred_svc_3, y_test))
