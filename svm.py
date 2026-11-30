@@ -19,8 +19,6 @@ print(dt['PREMATURE'].unique())
 print(dt.groupby('PREMATURE').size())
 
 sns.countplot(x=dt['PREMATURE'])
-plt.show()
-
 
 
 # Interpretation (Déséquilbre entre les classes(Positif, Negatif) ====> Il s'agit d'une dataset Biaisée)
@@ -82,3 +80,9 @@ y_pred_svc_4 = svmsig.predict(X_test)
 
 print(confusion_matrix(y_test, y_pred_svc_4))
 print(classification_report(y_pred_svc_4, y_test))
+
+
+
+
+
+plt.show()

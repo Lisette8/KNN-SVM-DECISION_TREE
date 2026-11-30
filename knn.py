@@ -23,7 +23,7 @@ print(dt['PREMATURE'].unique())
 print(dt.groupby('PREMATURE').size())
 
 sns.countplot(x=dt['PREMATURE'])
-plt.show()
+
 
 
 
@@ -71,7 +71,6 @@ plt.plot(range(1, 40), f1_scores, color='green', linestyle='dashed', marker='o',
 plt.title('Score F1 pour les différentes valeurs de k')
 plt.xlabel('K')
 plt.ylabel('Score F1')
-plt.show()
 
 
 #Interpretation
@@ -85,3 +84,13 @@ y_pred_knn =knn_model.predict(X_test)
 print("Accuracy of K-NN classifier on test set: {:.2f}".format(knn.score(X_test, y_test)))
 print(confusion_matrix(y_test, y_pred_knn))
 print(classification_report(y_test, y_pred_knn))
+
+
+
+
+
+
+
+
+
+plt.show()
