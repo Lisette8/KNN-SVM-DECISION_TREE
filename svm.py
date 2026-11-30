@@ -70,5 +70,15 @@ svmlinear.fit(X_train, y_train)
 y_pred_svc_3 = svmlinear.predict(X_test)
 
 print(confusion_matrix(y_test, y_pred_svc_3))
-
 print(classification_report(y_pred_svc_3, y_test))
+
+
+# SIGMOID
+print("SIGMOID: \n")
+
+svmsig = SVC(kernel='sigmoid')
+svmsig.fit(X_train, y_train)
+y_pred_svc_4 = svmsig.predict(X_test)
+
+print(confusion_matrix(y_test, y_pred_svc_4))
+print(classification_report(y_pred_svc_4, y_test))
