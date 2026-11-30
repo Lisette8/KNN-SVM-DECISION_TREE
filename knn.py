@@ -81,7 +81,7 @@ knn_model = knn.fit(X_train, y_train)
 y_pred_knn =knn_model.predict(X_test)
 
 # print('Accuracy of K-NN classifier on training set: {:.2f}'
-#      .format(knn.score(X_train, y_train)))
+#   .format(knn.score(X_train, y_train)))   !!!!!!!!
 print("Accuracy of K-NN classifier on test set: {:.2f}".format(knn.score(X_test, y_test)))
 print(confusion_matrix(y_test, y_pred_knn))
 print(classification_report(y_test, y_pred_knn))
