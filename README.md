@@ -38,7 +38,7 @@ Le SVM à noyau polynomial obtient la meilleure accuracy, suivi du KNN.
 ## Installation et exécution
 
 ```bash
-pip install pandas numpy matplotlib seaborn scikit-learn xlrd
+pip install -r requirements.txt
 jupyter notebook Notebook_classification_Correction.ipynb
 ```
 
