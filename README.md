@@ -1,48 +1,47 @@
-# Prédiction de l'accouchement prématuré : KNN, SVM et Arbre de décision
+# Premature Birth Prediction: KNN, SVM and Decision Tree
 
-Atelier d'apprentissage supervisé visant à aider les gynécologues à identifier les facteurs de risque d'accouchement prématuré et à prédire si une future maman aura besoin d'un accouchement prématuré.
+A supervised learning workshop aimed at helping gynecologists identify risk factors for premature birth and predict whether an expectant mother will need a premature delivery.
 
-## Jeu de données
+## Dataset
 
-Le fichier `Accouchement.xls` contient **390 patientes** (déjà en travail prématuré) décrites par 13 variables prénatales, plus la variable cible `PREMATURE` (`positif` / `negatif`).
+The `Accouchement.xls` file contains **390 patients** (already in premature labor) described by 13 prenatal variables, plus the target variable `PREMATURE` (`positif` / `negatif`).
 
-**Déséquilibre des classes** : 266 `positif` contre 124 `negatif` → dataset biaisé, à prendre en compte dans l'interprétation des métriques.
+**Class imbalance**: 266 `positif` vs. 124 `negatif`. The dataset is skewed, which should be taken into account when interpreting the metrics.
 
-## Méthodologie
+## Methodology
 
-1. **Exploration** : `head`, `tail`, `shape`, répartition des classes (`countplot` Seaborn).
-2. **Préparation** :
-   - Encodage de la cible avec `pd.factorize` (`positif` = 0, `negatif` = 1).
-   - Séparation train/test avec `train_test_split(random_state=10)` (292 / 98 échantillons).
-   - Normalisation avec `MinMaxScaler`, formule (x - xmin) / (xmax - xmin).
-3. **Modèles testés** :
-   - **KNN** : choix du meilleur `k` via le score F1 pondéré pour k de 1 à 39 (k = 39 retenu).
-   - **SVM** avec 4 noyaux : RBF, polynomial, linéaire, sigmoïde.
-   - **Arbre de décision** : arbre complet et arbre limité à `max_depth=4`.
-4. **Évaluation** : matrice de confusion, `classification_report`, courbes ROC et AUC comparées.
+1. **Exploration**: `head`, `tail`, `shape`, class distribution (Seaborn `countplot`).
+2. **Preparation**:
+   - Target encoding with `pd.factorize` (`positif` = 0, `negatif` = 1).
+   - Train/test split with `train_test_split(random_state=10)` (292 / 98 samples).
+   - Normalization with `MinMaxScaler`, using the formula (x - xmin) / (xmax - xmin).
+3. **Models tested**:
+   - **KNN**: best `k` chosen via weighted F1 score for k from 1 to 39 (k = 39 selected).
+   - **SVM** with 4 kernels: RBF, polynomial, linear, sigmoid.
+   - **Decision tree**: full tree and a tree limited to `max_depth=4`.
+4. **Evaluation**: confusion matrix, `classification_report`, and compared ROC curves and AUC.
 
-## Résultats (jeu de test, 98 échantillons)
+## Results (test set, 98 samples)
 
-| Modèle | Accuracy |
-|--------|----------|
+| Model | Accuracy |
+|-------|----------|
 | KNN (k = 39) | 0.69 |
 | SVM (RBF) | 0.65 |
 | SVM (poly) | 0.71 |
-| SVM (linéaire) | 0.66 |
-| SVM (sigmoïde) | 0.61 |
-| Arbre de décision | 0.62 |
+| SVM (linear) | 0.66 |
+| SVM (sigmoid) | 0.61 |
+| Decision tree | 0.62 |
 
-Le SVM à noyau polynomial obtient la meilleure accuracy, suivi du KNN.
+The polynomial-kernel SVM achieves the best accuracy, followed by KNN.
 
-
-## Installation et exécution
+## Installation and usage
 
 ```bash
 pip install -r requirements.txt
 jupyter notebook Notebook_classification_Correction.ipynb
 ```
 
-Placer `Accouchement.xls` dans le même dossier que le notebook.
+Place `Accouchement.xls` in the same folder as the notebook.
 
 ## Technologies
 
